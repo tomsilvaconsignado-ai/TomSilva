@@ -14,6 +14,7 @@ import { checkEmailRateLimit } from './emailService';
 // Configurações lidas do ambiente ou do localStorage (para configuração em tempo de execução)
 // Configurações padrão do projeto oficial Supabase (garante comunicação 100% no GitHub Pages, Vercel e produção)
 import { DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON_KEY } from './supabaseConfig';
+import { urlDaMidia } from './midiaLocal';
 export { DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON_KEY };
 
 // Configurações lidas do ambiente ou do localStorage (para configuração em tempo de execução)
@@ -1191,7 +1192,7 @@ const mapAdRow = (item: any): AdItem => ({
   title: item.title,
   sponsorName: item.sponsor_name,
   linkUrl: item.link_url,
-  mediaUrl: item.media_url,
+  mediaUrl: urlDaMidia(item.media_url),
   mediaType: item.media_type,
   placement: item.placement,
   adFormat: item.ad_format || undefined,
