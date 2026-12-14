@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { audienciaService, type PaginaPortal } from './lib/audiencia';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ArticleCard } from './components/news/ArticleCard';
@@ -347,6 +348,26 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [articles]);
+
+  const ehEquipe = currentUser?.role === 'admin' || currentUser?.role === 'editor';
+  useEffect(() => {
+    if (ehEquipe) audienciaService.marcarAparelhoDaEquipe();
+  }, [ehEquipe]);
+
+  // Contagem de público: espera 1 s para não contar a tela de passagem enquanto o link abre
+  useEffect(() => {
+    if (!contentReady || viewMode === 'admin') return;
+    const pagina: PaginaPortal =
+      viewMode === 'article' ? 'noticia'
+      : viewMode === 'institutional' ? 'institucional'
+      : viewMode === 'print-editions' ? 'midia-impressa'
+      : viewMode === 'home' ? (currentCategory === 'todos' ? 'capa' : 'editoria')
+      : 'classificados';
+    const espera = setTimeout(() => {
+      audienciaService.registrarPagina(pagina, pagina === 'noticia' ? selectedArticle?.id ?? null : null);
+    }, 1000);
+    return () => clearTimeout(espera);
+  }, [contentReady, viewMode, currentCategory, selectedArticle?.id, selectedClassified?.id]);
 
   const handleSelectArticle = (art: Article) => {
     setSelectedArticle(art);

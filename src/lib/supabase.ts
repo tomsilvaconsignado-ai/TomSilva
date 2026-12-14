@@ -2692,7 +2692,7 @@ export const DEFAULT_PORTAL_SETTINGS: PortalSettings = {
       introText: 'A Folha da Região Online respeita a privacidade de seus leitores e usuários e cumpre as disposições da Lei Geral de Proteção de Dados Pessoais (LGPD - Lei nº 13.709/2018).',
       dataCollectionText: 'Coletamos informações cadastrais básicas (nome e e-mail) exclusivamente quando fornecidas voluntariamente para fins de autenticação, publicação de classificados ou subscrição da newsletter.',
       securityText: 'Os dados de usuários e credenciais são gerenciados com proteção e criptografia de ponta a ponta, garantindo que suas senhas e dados confidenciais nunca sejam expostos.',
-      cookiesText: 'Utilizamos cookies estritamente para métricas estatísticas de visualização, sessão do usuário e preferências de leitura.',
+      cookiesText: 'Guardamos no seu aparelho a sessão do usuário, as preferências de leitura e um código aleatório usado só para contar visitas, páginas vistas, origem do acesso e tipo de aparelho. Essa contagem não registra nome, e-mail nem endereço IP, e o código pode ser apagado a qualquer momento limpando os dados do navegador.',
       userRightsText: 'O titular dos dados tem o direito de solicitar a qualquer momento a confirmação, retificação ou exclusão de suas informações da nossa base.',
       dpoContact: 'itallomarketing@gmail.com'
     }

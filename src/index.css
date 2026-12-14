@@ -94,3 +94,11 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Impressão da aba Relatórios: sai só o relatório, sem o cabeçalho e o rodapé do portal */
+@media print {
+  @page { margin: 12mm; }
+  body.aba-relatorios header,
+  body.aba-relatorios footer { display: none !important; }
+  body.aba-relatorios, body.aba-relatorios #root > div, body.aba-relatorios main > div { background: #fff; padding: 0; }
+}

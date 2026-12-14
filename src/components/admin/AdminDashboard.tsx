@@ -3,7 +3,7 @@ import {
   ArrowLeft, LayoutDashboard, PlusCircle, FileText, 
   Radio, Tag, Users, Settings, Eye, CheckCircle2, 
   Clock, TrendingUp, Sparkles, AlertCircle, Newspaper, 
-  Megaphone, ShoppingBag, Shield, ExternalLink, ChevronRight, BookOpen
+  Megaphone, ShoppingBag, Shield, ExternalLink, ChevronRight, BookOpen, BarChart3
 } from 'lucide-react';
 import { Article, AdItem, UserProfile } from '../../types/database';
 import { AdminAddArticle } from './AdminAddArticle';
@@ -12,6 +12,7 @@ import { AdminManageAds } from './AdminManageAds';
 import { AdminClassifiedsTab } from './AdminClassifiedsTab';
 import { AdminPrintEditionsTab } from './AdminPrintEditionsTab';
 import { AdminManageUsers } from './AdminManageUsers';
+import { AdminReports } from './AdminReports';
 import { AdminSettings } from './AdminSettings';
 import { AdminLegacyImportBanner } from './AdminLegacyImportBanner';
 import { isSupabaseConfigured } from '../../lib/supabase';
@@ -32,6 +33,7 @@ export type AdminTab =
   | 'manage_classifieds'   // Classificados
   | 'manage_print'         // Mídia Impressa (edições em PDF)
   | 'manage_users'         // Gerenciar Usuários
+  | 'reports'              // Relatórios de audiência (só administradores)
   | 'settings';            // Configurações do Portal
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({
@@ -171,6 +173,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       badge: null,
       desc: 'Controle de anunciantes (Pessoa Física e Jurídica), papéis e suspensão de contas.'
     },
+    ...(currentUser.role === 'admin' ? [{
+      id: 'reports' as AdminTab,
+      label: 'Relatórios',
+      icon: BarChart3,
+      color: 'text-blue-300',
+      activeColor: 'bg-marca',
+      badge: null,
+      desc: 'Visitantes, leituras, cadastros e anúncios por período.'
+    }] : []),
     {
       id: 'settings' as AdminTab,
       label: 'Configurações',
@@ -278,7 +289,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {/* =========================================================
           SUB-HEADER INFORMATIVO DE CONTEXTO DA SEÇÃO ATIVA
       ========================================================= */}
-      <div className="bg-white border-b border-gray-200/80 shadow-xs mb-6">
+      <div className="print:hidden bg-white border-b border-gray-200/80 shadow-xs mb-6">
         <div className="container mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className={`w-8 h-8 rounded-xl flex items-center justify-center shadow-xs ${currentTabMeta.activeColor} text-white`}>
@@ -598,6 +609,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             currentUser={currentUser}
           />
         )}
+
+        {activeTab === 'reports' && currentUser.role === 'admin' && <AdminReports />}
 
         {/* ====================================================
             7. CONFIGURAÇÕES DO PORTAL (REGRAS & SUPABASE)
