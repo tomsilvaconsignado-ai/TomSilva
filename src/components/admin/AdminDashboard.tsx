@@ -114,6 +114,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       badge: null,
       desc: 'Visão geral, resumo de audiência e atalhos operacionais rápidos.'
     },
+    ...(currentUser.role === 'admin' ? [{
+      id: 'reports' as AdminTab,
+      label: 'Relatórios',
+      icon: BarChart3,
+      color: 'text-blue-300',
+      activeColor: 'bg-marca',
+      badge: null,
+      desc: 'Visitantes, leituras, cadastros e anúncios por período.'
+    }] : []),
     {
       id: 'add_article' as AdminTab,
       label: 'Adicionar Notícia',
@@ -173,15 +182,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       badge: null,
       desc: 'Controle de anunciantes (Pessoa Física e Jurídica), papéis e suspensão de contas.'
     },
-    ...(currentUser.role === 'admin' ? [{
-      id: 'reports' as AdminTab,
-      label: 'Relatórios',
-      icon: BarChart3,
-      color: 'text-blue-300',
-      activeColor: 'bg-marca',
-      badge: null,
-      desc: 'Visitantes, leituras, cadastros e anúncios por período.'
-    }] : []),
     {
       id: 'settings' as AdminTab,
       label: 'Configurações',
@@ -247,7 +247,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
 
         {/* Linha 2: Barra de Navegação com Ícones Separados e Intuitivos */}
-        <nav className="container mx-auto px-4 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-gray-800/70 py-1.5">
+        <nav className="container mx-auto px-4 flex gap-1.5 overflow-x-auto no-scrollbar lg:flex-wrap border-t border-gray-800/70 py-1.5">
           {navTabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
